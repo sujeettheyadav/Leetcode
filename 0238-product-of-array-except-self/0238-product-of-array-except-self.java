@@ -11,9 +11,5 @@ class Solution {
             right=right*nums[i];
         }
         return ans;
-
-
-
-        
     }
 }
