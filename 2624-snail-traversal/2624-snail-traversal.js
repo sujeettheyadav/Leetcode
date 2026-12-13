@@ -1,0 +1,33 @@
+
+Array.prototype.snail = function(rowsCount, colsCount) {
+
+    if(rowsCount * colsCount !== this.length) {
+        return [];
+    }
+
+    let ans = Array.from(
+        {length: rowsCount},
+        () => Array(colsCount)
+    );
+
+    let index = 0;
+
+    for(let col = 0; col < colsCount; col++) {
+
+        if(col % 2 === 0) {
+
+            for(let row = 0; row < rowsCount; row++) {
+                ans[row][col] = this[index++];
+            }
+
+        } else {
+
+            for(let row = rowsCount - 1; row >= 0; row--) {
+                ans[row][col] = this[index++];
+            }
+
+        }
+    }
+
+    return ans;
+};
